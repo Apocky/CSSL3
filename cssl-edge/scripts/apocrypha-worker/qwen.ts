@@ -44,7 +44,7 @@ export interface QwenGenerationOptions {
   seed?: number;
   /** Tools the model may call this round; tool calls come back in QwenResult.toolCalls. */
   tools?: ReadonlyArray<Record<string, unknown>>;
-  /** Image links for the final user turn (hosted lane only; the local model cannot see). */
+  /** Image links for the final user turn (hosted lane, or local lane when /props reports modalities.vision). */
   images?: readonly string[];
 }
 
@@ -155,6 +155,8 @@ export class QwenClient {
   /** null until a /props probe has read the live chat template. Null means NOT YET MEASURED --
    *  distinct from false, which means the template was read and does not declare the variable. */
   private thinkingKwargSupported: boolean | null = null;
+  /** True when llama-server /props reported modalities.vision === true (e.g. Bonsai 2.5 + mmproj). */
+  private visionSupported = false;
 
   constructor(config: EngineConfig, fetchImpl: Fetch = fetch, options: { hosted?: boolean } = {}) {
     this.config = config;
@@ -198,7 +200,7 @@ export class QwenClient {
     }
   }
 
-  async probe(signal?: AbortSignal): Promise<{ healthy: boolean; model: string; detail: string; contextTokens?: number }> {
+  async probe(signal?: AbortSignal): Promise<{ healthy: boolean; model: string; detail: string; contextTokens?: number; vision?: boolean }> {
     const base = this.config.qwenBaseUrl.replace(/\/v1$/, '');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(new Error('Qwen probe timeout')), 10_000);
@@ -219,6 +221,7 @@ export class QwenClient {
           const props = await propsResponse.json() as {
             default_generation_settings?: { n_ctx?: unknown };
             chat_template?: unknown;
+            modalities?: { vision?: unknown };
           };
           const nCtx = props.default_generation_settings?.n_ctx;
           if (typeof nCtx === 'number' && Number.isFinite(nCtx) && nCtx > 0) contextTokens = Math.floor(nCtx);
@@ -227,6 +230,7 @@ export class QwenClient {
           // reported two, because the template is not where a naive file read looks.
           const template = typeof props.chat_template === 'string' ? props.chat_template : '';
           if (template) this.thinkingKwargSupported = template.includes('enable_thinking');
+          this.visionSupported = Boolean(props.modalities?.vision);
         } catch {
           // props is advisory only
         }
@@ -263,9 +267,10 @@ export class QwenClient {
         healthy,
         model: matchesConfig ? this.config.modelAlias : (served ?? this.config.modelAlias),
         detail: healthy
-          ? `ready${contextTokens ? ` n_ctx=${contextTokens}` : ''}${matchesConfig ? '' : ` serving=${served}`}`
+          ? `ready${contextTokens ? ` n_ctx=${contextTokens}` : ''}${this.visionSupported ? ' vision=true' : ''}${matchesConfig ? '' : ` serving=${served}`}`
           : 'engine served no models',
         ...(contextTokens ? { contextTokens } : {}),
+        ...(this.visionSupported ? { vision: true } : {}),
       };
     } catch (error) {
       return { healthy: false, model: this.config.modelAlias, detail: error instanceof Error ? error.message : 'probe failed' };
@@ -303,9 +308,13 @@ export class QwenClient {
     signal?.addEventListener('abort', abort, { once: true });
     resetIdle();
     try {
+      const canSeeImages = (this.hosted || this.visionSupported) && Boolean(options.images?.length);
+      const imageUrls = canSeeImages && options.images
+        ? (!this.hosted && this.fetchImpl === fetch ? await inlineImagesForLocal(options.images, controller.signal) : options.images)
+        : undefined;
       const body = {
         model: this.config.modelAlias,
-        messages: this.hosted && options.images?.length ? withImagesOnLastUser(messages, options.images) : messages,
+        messages: imageUrls?.length ? withImagesOnLastUser(messages, imageUrls) : messages,
         ...(options.tools && options.tools.length > 0 ? { tools: options.tools, tool_choice: 'auto' } : {}),
         stream: true,
         stream_options: { include_usage: true },
@@ -366,6 +375,12 @@ export class QwenClient {
         // resident model can change under us -- one engine serves chat and work in turn -- so a
         // rejection retires the detected flag rather than repeating the same rejected request
         // every turn until something probes again. Retryable, so the next attempt drops the kwarg.
+        if (!this.hosted && response.status === 400 && this.visionSupported && Boolean(options.images?.length) && /(?:image|vision|mmproj|multimodal)/iu.test(detail)) {
+          this.visionSupported = false;
+          throw new QwenError(
+            `Qwen rejected image input (HTTP 400): ${detail}. Local vision has been retired `
+            + `for this client; the retry will omit image parts.`, 'QWEN_HTTP_400', true);
+        }
         if (response.status === 400 && this.sendThinkingKwarg()) {
           this.thinkingKwargSupported = false;
           throw new QwenError(
@@ -493,6 +508,28 @@ export class QwenClient {
       signal?.removeEventListener('abort', abort);
     }
   }
+}
+
+const MAX_LOCAL_IMAGE_BYTES = 10 * 1024 * 1024;
+
+/** llama-server mtmd decodes base64 data URIs rather than fetching remote HTTPS Storage links. */
+async function inlineImagesForLocal(urls: readonly string[], signal: AbortSignal): Promise<readonly string[]> {
+  return Promise.all(urls.map(async (url) => {
+    if (url.startsWith('data:') || !/^https:\/\//iu.test(url)) return url;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(8_000)]) });
+      if (!res.ok) return url;
+      const mime = (res.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase() ?? '';
+      if (!mime.startsWith('image/')) return url;
+      const len = Number(res.headers.get('content-length') ?? '0');
+      if (len > MAX_LOCAL_IMAGE_BYTES) return url;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.byteLength === 0 || buf.byteLength > MAX_LOCAL_IMAGE_BYTES) return url;
+      return `data:${mime};base64,${buf.toString('base64')}`;
+    } catch {
+      return url;
+    }
+  }));
 }
 
 function withImagesOnLastUser(messages: QwenMessage[], urls: readonly string[]): Array<Omit<QwenMessage, 'content'> & { content: unknown }> {
