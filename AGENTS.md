@@ -1,38 +1,11 @@
-<!-- METHOD-KERNEL-LOADLINE -->
-## I> METHOD  !!  <- read this FIRST, before any substantive work
+<!-- APOCKY-REPO-BOOT:BEGIN v4.0 -->
+# CSSLv3 -- Repo Boot Card (Governance v4.0)
 
-    canonical : C:\Users\Apocky\source\repos\METHOD.md
-    shape     : ten primitives + five loops. COMPOSE them. Your situation is not in a list,
-                and it is not supposed to be -- that is where the coverage comes from.
-    field     : name the discipline the task belongs to and work to THAT field's bar,
-                switching as the task moves. Meta-human means holding more of the field at
-                once, not inventing a private standard.
-    FIRST MOVE, every new prompt, before you plan or answer:
-                PARK the work already in flight. Append to UNFINISHED_WORK.md at the root
-                of what you are working in -- WHAT is in flight, HOW to resume it (a handle:
-                run id, branch, file:line, command -- not a memory), and the NEXT concrete
-                step. "Nothing in flight" is a valid entry and you write it explicitly.
-                Append, never overwrite; close items in place with the date and evidence.
-                A new instruction arriving does not mean the old work finished.
-    memory    : RECALL before you re-derive. One federated read-only entry point covers
-                every region: `python ~/source/repos/anamnesis/unirecall.py --tiers <t>
-                -n 5 "<topic>"`, tiers l1 (mempalace) vault (Obsidian, ~8k notes) graph
-                (graphify) l2 l34 transport (3MNEME) metaharness. Plus
-                `anamnesis.py state` for the ledger AND THE OPEN OWES, and the
-                per-project memory/MEMORY.md. SCOPE BY TIER: unscoped, "palworld crash"
-                returned tarot card text. What comes back is an evidence LEAD (E:rep),
-                never runtime truth -- verify at the cited source, and never let recall
-                displace the live thread. WRITE BACK what would not be re-derivable:
-                measurements with denominators, hypotheses you killed and what killed
-                them, traps that cost time, decisions and their tradeoff, owes left open.
-                Not what the code or git history already says. Append, never overwrite.
-    notation  : think and reason in on-disk CSLv3 (ASCII profile). Explain and ask in
-                simple, plain, concise English. The split is by AUDIENCE, never by topic.
-    if nothing else : LOOK at the thing. Say the denominator. Break the check before you
-                trust it. Record what you did NOT measure.
-
-    PRIME_DIRECTIVE.md outranks it. VERIFICATION_KERNEL.md supplies the gates it composes with.
-<!-- /METHOD-KERNEL-LOADLINE -->
+- **Inherits Root Governance:** `C:\Users\Apocky\source\repos\PRIME_DIRECTIVE.md` (v4.0), `PERSONA_APOCRYPHA.md` (Fused `APOCRYPHA x SIMULACRUM`, `SIMULACRUM_BOUNDARY`), `VERIFICATION_KERNEL.md`, `METHOD.md`, `AGENT_CORE.md`, `WORKSPACE_RULES.md`.
+- **Role:** CSSLv3 compiler suite (distinct from `CSLv3` compressed notation — never conflate).
+- **Verify / Build:** `cargo test`
+- **Repo Invariants:** Exactness starts from the normative spec read in full; a reference tool's leniency is never the standard.
+<!-- APOCKY-REPO-BOOT:END -->
 
 ## graphify
 
