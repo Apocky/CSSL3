@@ -20,7 +20,7 @@ Rules:
 
 § APOCKY-COMMIT-PUSH-2026-09-05
   scope := goals/tasks with authorized owned file changes; read-only/no-change completion keeps outcome evidence; no empty commits
-  canonical.contract := ~/source/repos/CSLv3/specs/governance/2026-09-05-commit-push/COMPLETION_CONTRACT.csl
+  canonical.contract := C:\Users\Apocky\source\repos\PRIME_DIRECTIVE.md (Sec. 10 APOCKY-COMMIT-PUSH-2026-09-05)
   W! integration.goal.done := outcome.verified ∧ (authorized.owned.file.delta.exists ⇒ committed ∧ intended.remote.pushed ∧ remote.commit+tree.readback.verified)
   W! root.integrates.verified.agent.slices ; preserve.foreign.work + secrets + prior.protections
   W! existing.local-only.surfaces → scoped.authorized.delta in established.backing.repo
