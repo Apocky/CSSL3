@@ -349,6 +349,26 @@
       }
     },
     {
+      "id": "liber-magiae",
+      "title": "Liber Magiae - The Book of Magic",
+      "summary": "A complete working grimoire: the mathematics of pattern, the metaphysics of form, the magic of intent, and M-Theory. Free EPUB and HTML download.",
+      "href": "/liber-magiae",
+      "external": false,
+      "availability": "public",
+      "kind": "creative_project",
+      "axes": [
+        "Meaning",
+        "Time",
+        "Visibility"
+      ],
+      "coordinates": {
+        "People": "Written by Shawn Apocky for anyone who wants to test the practice",
+        "Meaning": "Magic as a technology: belief made technology, with stated falsifiers",
+        "Visibility": "Public; free EPUB and HTML download, no paywall",
+        "Time": "Synthesized 2026-12; a living book whose claims are tagged by evidence"
+      }
+    },
+    {
       "id": "clearing",
       "title": "The Clearing",
       "summary": "Read the community conversation. Sign in when you want to join in.",
@@ -834,6 +854,18 @@
       "target": "theory-of-everything",
       "relation": "features",
       "statement": "The public home features the evidence-typed Theory of Everything question."
+    },
+    {
+      "source": "home",
+      "target": "liber-magiae",
+      "relation": "features",
+      "statement": "The public home features Liber Magiae, the complete working grimoire, free to download."
+    },
+    {
+      "source": "atlas",
+      "target": "liber-magiae",
+      "relation": "indexes",
+      "statement": "The directory lists Liber Magiae."
     },
     {
       "source": "home",

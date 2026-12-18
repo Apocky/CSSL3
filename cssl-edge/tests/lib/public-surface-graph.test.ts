@@ -14,7 +14,7 @@ import {
   type PublicSurfaceId,
 } from '../../lib/public-surface-graph';
 
-assert.equal(PUBLIC_SURFACE_NODES.length, 35, 'the directory includes tools, Codex, thoughts, account chat, and app availability');
+assert.equal(PUBLIC_SURFACE_NODES.length, 36, 'the directory includes tools, Codex, thoughts, account chat, app availability, and the book');
 assert.equal(PUBLIC_SURFACE_AXES.length, 4);
 
 const ids = PUBLIC_SURFACE_NODES.map((node) => node.id);

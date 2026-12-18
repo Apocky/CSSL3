@@ -43,6 +43,7 @@ export type PublicSurfaceId =
   | 'sigils'
   | 'spellbook'
   | 'theory-of-everything'
+  | 'liber-magiae'
   | 'clearing'
   | 'akashic-records'
   | 'words'
@@ -464,6 +465,26 @@ export const PUBLIC_SURFACE_NODES: readonly PublicSurfaceNode[] = [
     },
   },
   {
+    id: 'liber-magiae',
+    title: 'Liber Magiae - The Book of Magic',
+    shortTitle: 'The Book',
+    eyebrow: 'The Book',
+    summary: 'A complete working grimoire: the mathematics of pattern, the metaphysics of form, the magic of intent, and M-Theory. Free EPUB and HTML download.',
+    keywords: ['Liber Magiae', 'grimoire', 'book of magic', 'chaos magic', 'sigils', 'incantations', 'rituals', 'M-Theory', 'free ebook'],
+    href: '/liber-magiae',
+    action: 'Read the book',
+    external: false,
+    availability: 'public',
+    kind: 'creative_project',
+    axes: ['Meaning', 'Time', 'Visibility'],
+    coordinates: {
+      People: 'Written by Shawn Apocky for anyone who wants to test the practice',
+      Meaning: 'Magic as a technology: belief made technology, with stated falsifiers',
+      Visibility: 'Public; free EPUB and HTML download, no paywall',
+      Time: 'Synthesized 2026-12; a living book whose claims are tagged by evidence',
+    },
+  },
+  {
     id: 'clearing',
     title: 'The Clearing',
     shortTitle: "Community",
@@ -829,6 +850,8 @@ export const PUBLIC_SURFACE_EDGES: readonly PublicSurfaceEdge[] = [
   { source: 'home', target: 'oracle', relation: 'features', statement: 'The home directory links to the Yes / No Oracle on Chaos Tarot.' },
   { source: 'home', target: 'spellcraft', relation: 'features', statement: 'The public home features the symbolic compiler, sigil, and local Spellbook loop.' },
   { source: 'home', target: 'theory-of-everything', relation: 'features', statement: 'The public home features the evidence-typed Theory of Everything question.' },
+  { source: 'home', target: 'liber-magiae', relation: 'features', statement: 'The public home features Liber Magiae, the complete working grimoire, free to download.' },
+  { source: 'atlas', target: 'liber-magiae', relation: 'indexes', statement: 'The directory lists Liber Magiae.' },
   { source: 'home', target: 'omnoid', relation: 'features', statement: 'The public home features the authored cosmology.' },
   { source: 'home', target: 'labyrinth', relation: 'features', statement: 'The public home features the game project.' },
   { source: 'home', target: 'chaos-tarot', relation: 'hands_off_to', statement: 'The public home offers a direct handoff to Chaos Tarot.' },

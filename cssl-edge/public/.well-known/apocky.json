@@ -97,6 +97,24 @@
       "availability": "public"
     },
     {
+      "rel": "book",
+      "href": "/liber-magiae",
+      "method": "GET",
+      "media_type": "text/html",
+      "authn": "none",
+      "authorization": "public",
+      "availability": "public"
+    },
+    {
+      "rel": "book_epub",
+      "href": "/downloads/LIBER_MAGIAE.epub",
+      "method": "GET",
+      "media_type": "application/epub+zip",
+      "authn": "none",
+      "authorization": "public",
+      "availability": "public"
+    },
+    {
       "rel": "public_social_room",
       "href": "/clearing",
       "method": "GET",

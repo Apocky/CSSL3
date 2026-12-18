@@ -15,6 +15,7 @@ const NAV: ReadonlyArray<NavItem> = [
   { href: '/conversations', label: 'Thoughts' },
   { href: '/codex-apockalypsis', label: 'Codex' },
   { href: '/apocrypha', label: 'Apocrypha' },
+  { href: '/liber-magiae', label: 'Book' },
 ];
 
 const EXPLORE: ReadonlyArray<NavItem> = [
@@ -22,6 +23,7 @@ const EXPLORE: ReadonlyArray<NavItem> = [
   { href: '/words', label: 'Words & meanings' },
   { href: '/conversations', label: 'Thoughts & conversations' },
   { href: '/akashic-records', label: 'Essays & writing' },
+  { href: '/liber-magiae', label: 'The Book of Magic' },
   { href: '/codex-apockalypsis', label: 'Codex Apockalypsis' },
   { href: '/atlas', label: 'Browse everything' },
   { href: '/clearing', label: 'Community' },

@@ -6,7 +6,7 @@ export type DirectoryGroup = (typeof DIRECTORY_GROUPS)[number];
 const GROUP_IDS: Readonly<Record<DirectoryGroup, readonly string[]>> = {
   Tools: ['tools', 'spellcraft', 'sigils', 'spellbook', 'apocrypha', 'apps', 'chaos-tarot', 'oracle', 'memory-tools'],
   'Words & ideas': ['words', 'conversations', 'divination', 'omnoid', 'theory-of-everything', 'cssl', 'cslv3'],
-  'Stories & writing': ['codex-apockalypsis', 'akashic-records'],
+  'Stories & writing': ['codex-apockalypsis', 'akashic-records', 'liber-magiae'],
   Explore: ['home', 'atlas', 'start', 'quests', 'labyrinth', 'clearing', 'showcase', 'now', 'labs', 'infinity-engine'],
   'Help & support': ['documentation', 'principles', 'status', 'membership', 'support', 'ko-fi', 'patreon'],
 };

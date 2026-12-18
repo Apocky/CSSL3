@@ -30,6 +30,7 @@ const spellcraft = read('pages/spellcraft.tsx');
 const sigils = read('pages/sigils.tsx');
 const spellbook = read('pages/spellbook.tsx');
 const theory = read('pages/theory-of-everything.tsx');
+const liberMagiae = read('pages/liber-magiae.tsx');
 const principles = read('pages/principles.tsx');
 const shell = read('components/SiteShell.tsx');
 const synapses = read('components/site/ContextualSynapses.tsx');
@@ -54,12 +55,13 @@ for (const [name, source, canonical] of [
   ['sigils', sigils, 'https://www.apocky.com/sigils'],
   ['spellbook', spellbook, 'https://www.apocky.com/spellbook'],
   ['theory', theory, 'https://www.apocky.com/theory-of-everything'],
+  ['liber-magiae', liberMagiae, 'https://www.apocky.com/liber-magiae'],
   ['principles', principles, 'https://www.apocky.com/principles'],
 ] as const) {
   assert(source.includes(`rel="canonical" href="${canonical}"`), `${name} must self-canonicalize on the www origin`);
 }
 
-for (const route of ['/tools', '/codex-apockalypsis', '/start', '/divination', '/spellcraft', '/sigils', '/spellbook', '/theory-of-everything', '/principles', '/membership', '/quests', '/status', '/now', '/labs', '/memory-tools', '/infinity-engine']) {
+for (const route of ['/tools', '/codex-apockalypsis', '/start', '/divination', '/spellcraft', '/sigils', '/spellbook', '/theory-of-everything', '/liber-magiae', '/principles', '/membership', '/quests', '/status', '/now', '/labs', '/memory-tools', '/infinity-engine']) {
   assert(sitemap.includes(`<loc>https://www.apocky.com${route}</loc>`), `sitemap missing ${route}`);
   assert(llms.includes(`https://www.apocky.com${route}`), `llms.txt missing ${route}`);
 }
@@ -96,8 +98,8 @@ assert(status.includes('Configuration flags mean a connection is present; they d
 assert(command.includes('aria-label="Search Apocky"'), 'mobile command trigger must retain an accessible name');
 assert(shell.includes('<ContextualSynapses pathname={pathname} />'), 'global shell must expose contextual graph edges');
 const primaryNav = shell.match(/const NAV:[\s\S]*?= \[([\s\S]*?)\];/)?.[1] ?? '';
-assert((primaryNav.match(/href:/g) ?? []).length === 5, 'global shell must expose no more than five primary destinations');
-for (const label of ['Tools', 'Words', 'Thoughts', 'Codex', 'Apocrypha']) {
+assert((primaryNav.match(/href:/g) ?? []).length === 6, 'global shell must expose no more than six primary destinations');
+for (const label of ['Tools', 'Words', 'Thoughts', 'Codex', 'Apocrypha', 'Book']) {
   assert(primaryNav.includes(label), `primary navigation missing ${label}`);
 }
 assert(!primaryNav.includes('/start'), 'home now owns orientation; Start must not remain a primary destination');
@@ -134,7 +136,7 @@ const validate = ajv.compile(manifestSchema);
 assert(validate(manifest), `site manifest must validate: ${ajv.errorsText(validate.errors)}`);
 
 const entryPoints = manifest.entry_points as Array<{ href?: string }>;
-for (const href of ['/tools', '/codex-apockalypsis', '/start', '/divination', 'https://chaos-tarot.com/yes-no?source=apocky-oracle', '/spellcraft', '/sigils', '/spellbook', '/theory-of-everything', '/membership', '/quests', '/status', '/now', '/labs', '/memory-tools', '/docs', '/infinity-engine', 'https://chaos-tarot.com/']) {
+for (const href of ['/tools', '/codex-apockalypsis', '/start', '/divination', 'https://chaos-tarot.com/yes-no?source=apocky-oracle', '/spellcraft', '/sigils', '/spellbook', '/theory-of-everything', '/liber-magiae', '/membership', '/quests', '/status', '/now', '/labs', '/memory-tools', '/docs', '/infinity-engine', 'https://chaos-tarot.com/']) {
   assert(entryPoints.some((entry) => entry.href === href), `site manifest missing ${href}`);
 }
 assert(!entryPoints.some((entry) => entry.href?.startsWith('https://cssl.dev')), 'site manifest must use the local CSSL recovery rail while cssl.dev is unavailable');
