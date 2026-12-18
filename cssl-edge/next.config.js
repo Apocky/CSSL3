@@ -23,6 +23,8 @@ const nextConfig = {
       beforeFiles: [
         { source: '/codex-apockalypsis', destination: '/codex-apockalypsis/index.html' },
         { source: '/codex-apockalypsis/library/:slug', destination: '/codex-apockalypsis/library/:slug/index.html' },
+        { source: '/godskin', destination: 'https://apocky-devlog.vercel.app/godskin/' },
+        { source: '/godskin/:path*', destination: 'https://apocky-devlog.vercel.app/godskin/:path*' },
       ],
     };
   },
